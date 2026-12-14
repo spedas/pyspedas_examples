@@ -6,6 +6,7 @@ mth5 tools allow user to load ground-based magnetic field measurements from Inte
 | Notebook                                            | Description                                                               |
 |-----------------------------------------------------|---------------------------------------------------------------------------|
 | load_fdsn_example.ipynb                             | Basic example of loading and plotting data from FDSN network              |
+| load_fdsn_mag_elec_example.ipynb                    | Loading and plotting magnetic and electric field from FDSN network        |
 | explore_station_availability.ipynb                  | Instruction of how to explore availability of the stations                |
 | comparison_with_published_results.ipynb             | Step-by-step guide of mth5 tool use and comparison with published results |
 | miniGEM2023_load_fdsn_example.ipynb                 | Notebook presented at min-GEM 2023                                        |
@@ -17,6 +18,7 @@ mth5 tools allow user to load ground-based magnetic field measurements from Inte
 
 # Changes for PySPEDAS 2.0 and the updated mth5 tools
 * `load_fdsn` is called with `datatype='mag'`. The magnetic field is stored in the tplot variable `fdsn_mag_<network>_<station>`, and `load_fdsn` returns a list of variable names, or `None` if no variable was created. The former default, `datatype='legacy'` (variable `fdsn_<network>_<station>`), is deprecated.
+* `load_fdsn` can also load the electric field: `datatype='elec'` (variable `fdsn_elec_<network>_<station>`) or `datatype=['mag', 'elec']` for both fields. See `load_fdsn_mag_elec_example.ipynb`, which also needs `pip install matplotx` for the dark plot style.
 * The IRIS availability web service has been retired. `explore_station_availability.ipynb` uses the EarthScope station service instead.
 
 # Known issues
