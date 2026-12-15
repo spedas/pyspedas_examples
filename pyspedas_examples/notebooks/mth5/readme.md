@@ -7,6 +7,8 @@ mth5 tools allow user to load ground-based magnetic field measurements from Inte
 |-----------------------------------------------------|---------------------------------------------------------------------------|
 | load_fdsn_example.ipynb                             | Basic example of loading and plotting data from FDSN network              |
 | load_fdsn_mag_elec_example.ipynb                    | Loading and plotting magnetic and electric field from FDSN network        |
+| load_fdsn_b_band_example.ipynb                      | Finding and loading B-band (10 Hz) channels with a custom request table   |
+| load_fdsn_b_band_spectrum_example.ipynb             | Power spectrum and spectrogram of the B-band magnetic field               |
 | explore_station_availability.ipynb                  | Instruction of how to explore availability of the stations                |
 | comparison_with_published_results.ipynb             | Step-by-step guide of mth5 tool use and comparison with published results |
 | miniGEM2023_load_fdsn_example.ipynb                 | Notebook presented at min-GEM 2023                                        |
@@ -23,6 +25,7 @@ mth5 tools allow user to load ground-based magnetic field measurements from Inte
 
 # Known issues
 * With `mth5` 0.6.9 and `mt_metadata` 1.0.10 some stations fail to load with `1 validation error for Station` (for example 4P TNU48 and ZU LAE43). `load_fdsn(..., noexception=True)` returns `None` for them. They have been removed from the station lists in `THEMIS-ARTEMIS-Post-AGU2023_load_fdsn_example.ipynb` and `mth5_observations_May2024_storm.ipynb`.
+* The same error occurs for every station of the network 1Z that was tried (CL008, CL031, CL051, CL103, CL302), for any band, including the higher sample rate bands of this network (`C`, `F`). It also occurs with `mth5` 0.6.11.
 * In PyCharm, figures can be displayed above the text of a cell when the cell writes to stderr, which includes the PySPEDAS log messages. `mth5_observations_during_storm2015.ipynb` sends these messages to stdout to avoid this.
 
 
